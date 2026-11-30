@@ -12,6 +12,7 @@
   --glass-blur: blur(14px) saturate(150%);
   --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.10);
   --glass-hover-shadow: 0 12px 34px rgba(15, 23, 42, 0.16);
+  --card-bg: var(--glass-card-bg);
   --font-color: #22272e;
   --card-meta: #4a5562;
 }
@@ -25,6 +26,7 @@
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
   --glass-hover-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  --card-bg: var(--glass-card-bg);
   --font-color: rgba(255, 255, 255, 0.88);
   --card-meta: rgba(255, 255, 255, 0.65);
 }
@@ -84,8 +86,9 @@ body:not(.read-mode) #footer .footer-other {
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
-/* 2. Translucent frosted-glass cards (home posts, sidebar widgets, pagination) */
-body:not(.read-mode) #recent-posts > .recent-post-item,
+/* 2. Translucent frosted-glass cards (home posts, article/page cards, sidebar widgets, pagination) */
+body:not(.read-mode) #recent-posts .recent-post-item,
+body:not(.read-mode) .layout > div:first-child:not(.nc),
 body:not(.read-mode) #aside-content .card-widget,
 body:not(.read-mode) .layout .pagination > *:not(.space):not(.current) {
   background: var(--glass-card-bg) !important;
@@ -96,20 +99,10 @@ body:not(.read-mode) .layout .pagination > *:not(.space):not(.current) {
   box-shadow: var(--glass-shadow);
 }
 
-body:not(.read-mode) #recent-posts > .recent-post-item:hover,
+body:not(.read-mode) #recent-posts .recent-post-item:hover,
 body:not(.read-mode) #aside-content .card-widget:hover {
   background: var(--glass-card-hover-bg) !important;
   box-shadow: var(--glass-hover-shadow);
-}
-
-/* Main article / page container (slightly higher opacity for comfortable reading) */
-body:not(.read-mode) .layout > div:first-child:not(.nc) {
-  background: var(--glass-post-bg) !important;
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  border: 1px solid var(--glass-border);
-  border-radius: 14px;
-  box-shadow: var(--glass-shadow);
 }
 
 /* Scrolled top navbar, mobile drawer & search dialog */
