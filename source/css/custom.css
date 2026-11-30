@@ -1,0 +1,210 @@
+/* =========================================================
+   Full-screen seamless wallpaper & translucent glass UI
+   ========================================================= */
+
+:root {
+  --glass-card-bg: rgba(255, 255, 255, 0.54);
+  --glass-card-hover-bg: rgba(255, 255, 255, 0.68);
+  --glass-post-bg: rgba(255, 255, 255, 0.64);
+  --glass-pill-bg: rgba(255, 255, 255, 0.44);
+  --glass-pill-hover-bg: rgba(73, 177, 245, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-blur: blur(14px) saturate(150%);
+  --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.10);
+  --glass-hover-shadow: 0 12px 34px rgba(15, 23, 42, 0.16);
+  --font-color: #22272e;
+  --card-meta: #4a5562;
+}
+
+[data-theme="dark"] {
+  --glass-card-bg: rgba(20, 24, 32, 0.56);
+  --glass-card-hover-bg: rgba(28, 33, 44, 0.68);
+  --glass-post-bg: rgba(20, 24, 32, 0.66);
+  --glass-pill-bg: rgba(255, 255, 255, 0.10);
+  --glass-pill-hover-bg: rgba(73, 177, 245, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --glass-hover-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+  --font-color: rgba(255, 255, 255, 0.88);
+  --card-meta: rgba(255, 255, 255, 0.65);
+}
+
+/* 1. Transparent page canvas so #web_bg shows from top to bottom */
+html {
+  background-color: #1f242d;
+}
+
+body:not(.read-mode) {
+  background: transparent !important;
+}
+
+#web_bg.bg-animation {
+  animation-duration: 0.6s;
+}
+
+[data-theme="dark"] #web_bg::before {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+/* Prevent ancestor transform animation from blocking child backdrop-filter */
+#content-inner {
+  animation: none !important;
+}
+
+/* Seamless hero -> content -> footer transition */
+body:not(.read-mode) #page-header:not(.not-top-img) {
+  background: transparent !important;
+}
+
+body:not(.read-mode) #page-header:not(.not-top-img)::before {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.30) 0%,
+    rgba(0, 0, 0, 0.12) 65%,
+    rgba(0, 0, 0, 0) 100%
+  ) !important;
+}
+
+body:not(.read-mode) #footer {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.32) 0%,
+    rgba(0, 0, 0, 0) 100%
+  ) !important;
+}
+
+body:not(.read-mode) #footer::before {
+  background: transparent !important;
+}
+
+body:not(.read-mode) #footer,
+body:not(.read-mode) #footer a,
+body:not(.read-mode) #footer .footer-other {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* 2. Translucent frosted-glass cards (home posts, sidebar widgets, pagination) */
+body:not(.read-mode) #recent-posts > .recent-post-item,
+body:not(.read-mode) #aside-content .card-widget,
+body:not(.read-mode) .layout .pagination > *:not(.space):not(.current) {
+  background: var(--glass-card-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+}
+
+body:not(.read-mode) #recent-posts > .recent-post-item:hover,
+body:not(.read-mode) #aside-content .card-widget:hover {
+  background: var(--glass-card-hover-bg) !important;
+  box-shadow: var(--glass-hover-shadow);
+}
+
+/* Main article / page container (slightly higher opacity for comfortable reading) */
+body:not(.read-mode) .layout > div:first-child:not(.nc) {
+  background: var(--glass-post-bg) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Scrolled top navbar, mobile drawer & search dialog */
+body:not(.read-mode) #page-header.nav-fixed > #nav,
+body:not(.read-mode) #page-header.not-top-img > #nav {
+  background: var(--glass-card-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+#sidebar #sidebar-menus {
+  background: var(--glass-post-bg) !important;
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.search-dialog {
+  background: var(--glass-post-bg) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px !important;
+  box-shadow: var(--glass-hover-shadow);
+}
+
+.search-dialog .local-search-input input {
+  background: var(--glass-pill-bg) !important;
+}
+
+/* 3. Translucent buttons, category/archive rows & tag pills */
+#aside-content .card-info #card-info-btn {
+  background: rgba(73, 177, 245, 0.72) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 10px;
+}
+
+#aside-content .card-info #card-info-btn:hover {
+  background: rgba(73, 177, 245, 0.90) !important;
+}
+
+#aside-content .card-archives ul.card-archive-list > .card-archive-list-item a,
+#aside-content .card-categories ul.card-category-list > .card-category-list-item a {
+  border-radius: 8px;
+}
+
+#aside-content .card-archives ul.card-archive-list > .card-archive-list-item a:hover,
+#aside-content .card-categories ul.card-category-list > .card-category-list-item a:hover {
+  background-color: rgba(73, 177, 245, 0.24) !important;
+  color: var(--font-color) !important;
+}
+
+#aside-content .card-tag-cloud a,
+.tag-cloud-list a {
+  display: inline-block;
+  margin: 4px !important;
+  padding: 3px 12px !important;
+  border-radius: 999px !important;
+  background: var(--glass-pill-bg) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border) !important;
+  color: var(--font-color) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease !important;
+}
+
+#aside-content .card-tag-cloud a:hover,
+.tag-cloud-list a:hover {
+  background: var(--glass-pill-hover-bg) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+#post .tag_share .post-meta__tags {
+  background: var(--glass-pill-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-color: rgba(73, 177, 245, 0.55);
+}
+
+#rightside > div > button,
+#rightside > div > a {
+  background-color: rgba(73, 177, 245, 0.68) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+}
+
+#rightside > div > button:hover,
+#rightside > div > a:hover {
+  background-color: rgba(73, 177, 245, 0.90) !important;
+}
